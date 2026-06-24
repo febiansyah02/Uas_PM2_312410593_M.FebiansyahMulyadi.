@@ -13,13 +13,8 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
     }
 
-    public void openCtoFActivity(View view) {
-        Intent intent = new Intent(MainActivity.this, CtoFActivity.class);
-        startActivity(intent);
-    }
-
-    public void openFtoCActivity(View view) {
-        Intent intent = new Intent(MainActivity.this, FtoCActivity.class);
+    public void openSmartConverterActivity(View view) {
+        Intent intent = new Intent(MainActivity.this, SmartConverterActivity.class);
         startActivity(intent);
     }
 
@@ -27,7 +22,4 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(MainActivity.this, AboutActivity.class);
         startActivity(intent);
     }
-
-    // CATATAN: Method openSettingsActivity/openChangeRegionDialog dihapus
-    // karena fitur logo dan sambutan sekarang otomatis di SplashActivity.
 }

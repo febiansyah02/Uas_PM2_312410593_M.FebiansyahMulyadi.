@@ -1,99 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
     tools:context=".MainActivity">
 
+    <!-- ScrollView untuk tombol agar bisa di-scroll jika layar kecil -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/layout_footer">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/text_pilih_konversi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="48dp"
+                android:layout_marginBottom="40dp"
+                android:text="Aplikasi Konverter"
+                android:textColor="@color/black"
+                android:textSize="32sp"
+                android:fontFamily="@font/inter_bold" />
+
+            <!-- Tombol Utama -->
+            <Button
+                android:id="@+id/btn_start_conversion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="85dp"
+                android:layout_marginBottom="20dp"
+                android:text="Mulai Konversi Suhu"
+                android:textSize="22sp"
+                android:fontFamily="@font/inter_regular"
+                android:backgroundTint="@color/blue_primary"
+                android:textColor="@color/white"
+                android:textAllCaps="false"
+                android:padding="16dp"
+                android:onClick="openSmartConverterActivity"/>
+
+            <Button
+                android:id="@+id/btn_about"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="60dp"
+                android:text="Tentang Aplikasi"
+                android:textSize="18sp"
+                android:fontFamily="@font/inter_regular"
+                android:backgroundTint="#808080"
+                android:textColor="@color/white"
+                android:textAllCaps="false"
+                android:onClick="openAboutActivity"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bagian Footer: Logo TX yang diam di bawah -->
     <LinearLayout
+        android:id="@+id/layout_footer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
+        android:layout_alignParentBottom="true"
+        android:gravity="center"
         android:orientation="vertical"
-        android:padding="24dp">
-
-        <TextView
-            android:id="@+id/text_pilih_konversi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:layout_marginBottom="40dp"
-            android:text="@string/pilih_konversi"
-            android:textColor="@color/black"
-            android:textSize="30sp"
-            android:fontFamily="@font/inter_bold" />
-
-        <Button
-            android:id="@+id/btn_ctof"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="69dp"
-            android:layout_marginBottom="16dp"
-            android:text="@string/celcius_to_fahrenheit"
-            android:textSize="20sp"
-            android:fontFamily="@font/inter_regular"
-            android:backgroundTint="@color/blue_primary"
-            android:textColor="@color/white"
-            android:textAllCaps="false"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp"
-            android:onClick="openCtoFActivity"/>
-
-        <Button
-            android:id="@+id/btn_ftoc"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="69dp"
-            android:layout_marginBottom="16dp"
-            android:text="@string/fahrenheit_to_celcius"
-            android:textSize="20sp"
-            android:fontFamily="@font/inter_regular"
-            android:backgroundTint="@color/blue_primary"
-            android:textColor="@color/white"
-            android:textAllCaps="false"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp"
-            android:onClick="openFtoCActivity"/>
-
-        <Button
-            android:id="@+id/btn_about"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="69dp"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="64dp"
-            android:text="@string/tentang_aplikasi"
-            android:textSize="20sp"
-            android:fontFamily="@font/inter_regular"
-            android:backgroundTint="@color/blue_primary"
-            android:textColor="@color/white"
-            android:textAllCaps="false"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp"
-            android:onClick="openAboutActivity"/>
+        android:paddingBottom="24dp">
 
         <ImageView
             android:id="@+id/logo_tx_main"
-            android:layout_width="155dp"
-            android:layout_height="155dp"
-            android:contentDescription="@string/logo_aplikasi"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
             android:src="@drawable/logo_tx"
-            android:layout_marginBottom="8dp"/>
+            android:contentDescription="@string/logo_aplikasi" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/copyright"
             android:textSize="12sp"
-            android:textColor="@color/darker_gray"
-            android:fontFamily="@font/inter_regular" />
-
+            android:textColor="@color/darker_gray" />
     </LinearLayout>
-</ScrollView>
+
+</RelativeLayout>

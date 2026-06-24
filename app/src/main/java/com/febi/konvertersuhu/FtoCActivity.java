@@ -1,48 +1,95 @@
 package com.febi.konvertersuhu;
 
-import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.speech.tts.TextToSpeech;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import java.util.Locale;
 
 public class FtoCActivity extends AppCompatActivity {
 
-    private EditText inputEditText;
+    private EditText inputSuhu;
+    private TextToSpeech mTTS;
+    private Handler handler = new Handler();
+    private Runnable runnable;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_ftoc);
-        inputEditText = findViewById(R.id.edit_text_input);
+        setContentView(R.layout.activity_ftoc); // Pastikan nama layout XML-nya benar
+
+        // Inisialisasi ID (Pastikan di XML fahrenheit ID-nya juga edit_text_input atau sesuaikan)
+        inputSuhu = findViewById(R.id.edit_text_input);
+
+        // 1. Inisialisasi AI Text-to-Speech
+        mTTS = new TextToSpeech(this, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                mTTS.setLanguage(new Locale("id", "ID"));
+            }
+        });
+
+        // 2. Logika Real-time dengan Jeda 1.5 detik
+        if (inputSuhu != null) {
+            inputSuhu.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    handler.removeCallbacks(runnable);
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    runnable = () -> eksekusiKonversi(s.toString());
+                    handler.postDelayed(runnable, 1500);
+                }
+            });
+        }
     }
 
-    public void convertTemperature(View view) {
-        String inputStr = inputEditText.getText().toString();
+    private void eksekusiKonversi(String input) {
+        if (!input.isEmpty()) {
+            try {
+                double fahrenheit = Double.parseDouble(input);
+                // Rumus Fahrenheit ke Celsius: (F - 32) * 5/9
+                double celcius = (fahrenheit - 32) * 5 / 9;
 
-        if (inputStr.isEmpty()) {
-            Toast.makeText(this, "Masukkan suhu Fahrenheit terlebih dahulu", Toast.LENGTH_SHORT).show();
-            return;
-        }
+                String hasilTeks = String.format(Locale.US, "%.2f", celcius);
+                String pesan = "Hasil konversinya adalah " + hasilTeks + " derajat Celsius";
 
-        try {
-            double fahrenheit = Double.parseDouble(inputStr);
-            // Rumus: C = (F - 32) * 5/9
-            double celsius = (fahrenheit - 32.0) * 5.0 / 9.0;
+                Toast.makeText(this, hasilTeks + " °C", Toast.LENGTH_SHORT).show();
 
-            Intent intent = new Intent(FtoCActivity.this, ResultActivity.class);
-            intent.putExtra("RESULT", String.format("%.2f °C", celsius));
-            // Mengubah label hasil ke Celcius
-            intent.putExtra("UNIT_LABEL", "Hasil dalam Celcius:");
-            startActivity(intent);
+                // 3. AI Membacakan Hasilnya
+                mTTS.speak(pesan, TextToSpeech.QUEUE_FLUSH, null, null);
 
-        } catch (NumberFormatException e) {
-            Toast.makeText(this, "Input tidak valid. Masukkan angka.", Toast.LENGTH_SHORT).show();
+            } catch (NumberFormatException e) {
+                // Mencegah crash
+            }
         }
     }
 
+    // Fungsi tombol back sesuai XML
     public void onBackPressed(View view) {
-        super.onBackPressed();
+        finish();
+    }
+
+    // Fungsi tombol konversi manual (jika ada di XML)
+    public void convertTemperature(View view) {
+        eksekusiKonversi(inputSuhu.getText().toString());
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (mTTS != null) {
+            mTTS.stop();
+            mTTS.shutdown();
+        }
+        super.onDestroy();
     }
 }

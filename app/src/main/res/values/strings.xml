@@ -26,7 +26,8 @@
     <string name="ganti_logo_daerah">Ganti Logo Daerah</string>
 
     <string-array name="list_daerah_nama">
-        <item>Kota Bekasi</item>         <item>Kota Bandung (Sunda)</item>
+        <item>Kota Bekasi</item>
+        <item>Kota Bandung (Sunda)</item>
         <item>Provinsi Jawa Tengah (Jawa)</item>
     </string-array>
 
@@ -37,7 +38,10 @@
     </string-array>
 
     <string-array name="list_daerah_sambutan">
-        <item>SELAMAT DATANG</item>   <item>WILUJENG SUMPING</item> <item>SUGENG RAWUH</item>      </string-array>
+        <item>SELAMAT DATANG</item>
+        <item>WILUJENG SUMPING</item>
+        <item>SUGENG RAWUH</item>
+    </string-array>
 
     <string name="about_app_text">
     Nama Aplikasi: Konverter Suhu TX\n
